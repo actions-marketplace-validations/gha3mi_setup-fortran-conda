@@ -1,3 +1,73 @@
+## [v0.18.4](https://github.com/gha3mi/setup-fortran-conda/compare/v0.18.3...v0.18.4) - 2026-12-17
+
+
+### Fixes
+
+* fix: resolve Linux Flang modules and authenticate AOMP release lookups (#220) ([43368116](https://github.com/gha3mi/setup-fortran-conda/commit/4336811603d8f320cb59460419f64fdad846bbd0)) by [@gha3mi](https://github.com/gha3mi)
+
+### Others
+
+* chore(deps): bump peter-evans/create-pull-request from 8.1.1 to 8.1.3 (#216) ([d56e583a](https://github.com/gha3mi/setup-fortran-conda/commit/d56e583a98b0e55ef5207f3bfddeb40ca754f21c)) by [@dependabot[bot]](https://github.com/dependabot[bot])
+* Update README.md status table [ci skip] (#217) ([69cebc6a](https://github.com/gha3mi/setup-fortran-conda/commit/69cebc6a9bf5c84337cb358ab529203b790a6f94)) by [@gha3mi](https://github.com/gha3mi)
+* chore(deps): bump actions/setup-node from 7.1.0 to 7.2.0 (#219) ([1d1a315d](https://github.com/gha3mi/setup-fortran-conda/commit/1d1a315d21e5587319d3cd548f46c46846f5d177)) by [@dependabot[bot]](https://github.com/dependabot[bot])
+* Update README.md status table [ci skip] (#218) ([f38406b5](https://github.com/gha3mi/setup-fortran-conda/commit/f38406b5e18b42a220f824c73190882a52045ad7)) by [@gha3mi](https://github.com/gha3mi)
+
+
+### Contributors
+- [@dependabot[bot]](https://github.com/dependabot[bot])
+- [@gha3mi](https://github.com/gha3mi)
+
+
+
+Full Changelog: [v0.18.3...v0.18.4](https://github.com/gha3mi/setup-fortran-conda/compare/v0.18.3...v0.18.4)
+
+## [v0.18.3](https://github.com/gha3mi/setup-fortran-conda/compare/v0.18.2...v0.18.3) - 2026-11-12
+
+
+### Fixes
+
+* fix: support AOCC and AOMP on Ubuntu 26.04 (#211) ([2968eb53](https://github.com/gha3mi/setup-fortran-conda/commit/2968eb535a976f97c609dfea241d21bd5ac00297)) by [@gha3mi](https://github.com/gha3mi)
+* fix: resolve current compiler and MPI versions (#212) ([30ca88b6](https://github.com/gha3mi/setup-fortran-conda/commit/30ca88b6fb0ff76480b62887ac77c9745a8a1104)) by [@gha3mi](https://github.com/gha3mi)
+* fix: secure action inputs, environment and CI permissions (#213) ([dc0990ae](https://github.com/gha3mi/setup-fortran-conda/commit/dc0990aebee5b1792173c1a7c5a43b08cf6e6cce)) by [@gha3mi](https://github.com/gha3mi)
+* fix: detect fpm in Windows LFortran setup (#215) ([748611e9](https://github.com/gha3mi/setup-fortran-conda/commit/748611e9ac3dccb9d082e20d6fca1f6639926686)) by [@gha3mi](https://github.com/gha3mi)
+
+### Others
+
+* Update README.md status table [ci skip] (#210) ([85dfe837](https://github.com/gha3mi/setup-fortran-conda/commit/85dfe837efa03568b5865a0801d57794e92e1fc5)) by [@gha3mi](https://github.com/gha3mi)
+
+
+### Contributors
+- [@gha3mi](https://github.com/gha3mi)
+
+
+
+Full Changelog: [v0.18.2...v0.18.3](https://github.com/gha3mi/setup-fortran-conda/compare/v0.18.2...v0.18.3)
+
+## [v0.18.2](https://github.com/gha3mi/setup-fortran-conda/compare/v0.18.1...v0.18.2) - 2026-10-25
+
+
+### Others
+
+* chore(deps): bump JamesIves/github-pages-deploy-action (#200) ([f33be998](https://github.com/gha3mi/setup-fortran-conda/commit/f33be9987057cc69e8e9dce08f9df9be476a29d2)) by [@dependabot[bot]](https://github.com/dependabot[bot])
+* Update README.md status table [ci skip] (#198) ([097f7dd2](https://github.com/gha3mi/setup-fortran-conda/commit/097f7dd258bdf55092419914eebda649e9d4c1c9)) by [@gha3mi](https://github.com/gha3mi)
+* Update README.md status table [ci skip] (#202) ([b4c4272d](https://github.com/gha3mi/setup-fortran-conda/commit/b4c4272d3edf6f18fc3c48ca096d878b1276bc6c)) by [@gha3mi](https://github.com/gha3mi)
+* chore(deps): bump conda-incubator/setup-miniconda from 4.0.1 to 4.1.0 (#204) ([15c1d9cf](https://github.com/gha3mi/setup-fortran-conda/commit/15c1d9cf2af4eb7927abd292d623b950b1deebaa)) by [@dependabot[bot]](https://github.com/dependabot[bot])
+* Update README.md status table [ci skip] (#205) ([2ca82838](https://github.com/gha3mi/setup-fortran-conda/commit/2ca8283854912ce4385689a888aa5f90066120fd)) by [@gha3mi](https://github.com/gha3mi)
+* chore(deps-dev): bump @vercel/ncc from 0.44.1 to 0.45.0 (#201) ([911a6088](https://github.com/gha3mi/setup-fortran-conda/commit/911a608838420368fa3efc231c91c6ed2f89f08d)) by [@dependabot[bot]](https://github.com/dependabot[bot])
+* Update README.md status table [ci skip] (#206) ([740d992e](https://github.com/gha3mi/setup-fortran-conda/commit/740d992ecc06d0c562a5d8b6d8c9358b75c8aad2)) by [@gha3mi](https://github.com/gha3mi)
+* Update README.md status table [ci skip] (#207) ([14d4cba8](https://github.com/gha3mi/setup-fortran-conda/commit/14d4cba8274ae10c7aff3ee70756fe7364d89a02)) by [@gha3mi](https://github.com/gha3mi)
+* chore(deps): bump actions/setup-node from 7.0.0 to 7.1.0 (#208) ([be695ea8](https://github.com/gha3mi/setup-fortran-conda/commit/be695ea8f277180368dda33da5d02978aec2e761)) by [@dependabot[bot]](https://github.com/dependabot[bot])
+* Update README.md status table [ci skip] (#209) ([c9358d78](https://github.com/gha3mi/setup-fortran-conda/commit/c9358d78c610b0219b18f31a0f8b612b996d6c91)) by [@gha3mi](https://github.com/gha3mi)
+
+
+### Contributors
+- [@dependabot[bot]](https://github.com/dependabot[bot])
+- [@gha3mi](https://github.com/gha3mi)
+
+
+
+Full Changelog: [v0.18.1...v0.18.2](https://github.com/gha3mi/setup-fortran-conda/compare/v0.18.1...v0.18.2)
+
 ## [v0.18.1](https://github.com/gha3mi/setup-fortran-conda/compare/v0.18.0...v0.18.1) - 2026-07-30
 
 

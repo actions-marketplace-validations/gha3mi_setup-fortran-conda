@@ -1,9 +1,9 @@
-export const id = 994;
-export const ids = [994];
-export const modules = {
+export const __webpack_esm_id__ = 994;
+export const __webpack_esm_ids__ = [994];
+export const __webpack_esm_modules__ = {
 
-/***/ 7174:
-/***/ ((__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) => {
+/***/ 7174
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
 
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   Aq: () => (/* binding */ TOOLS_ENVIRONMENT),
@@ -19,18 +19,18 @@ export const modules = {
 /* harmony export */   x7: () => (/* binding */ exportCompilerEnvironment),
 /* harmony export */   zD: () => (/* binding */ grouped)
 /* harmony export */ });
-/* harmony import */ var _actions_core__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(3360);
-/* harmony import */ var _actions_exec__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(2876);
-/* harmony import */ var node_fs__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(3024);
-/* harmony import */ var node_os__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(8161);
-/* harmony import */ var node_path__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(6760);
-
+/* harmony import */ var _actions_core__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(28);
+/* harmony import */ var _actions_exec__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(7450);
+/* harmony import */ var node_fs__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(9627);
+/* harmony import */ var node_path__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(5663);
 
 
 
 
 
 const TOOLS_ENVIRONMENT = 'fortran';
+
+const initialEnvironment = { ...process.env };
 
 function assertPlatform(expected, message) {
   if (process.platform !== expected) {
@@ -51,9 +51,7 @@ function exportEnv(key, value) {
   const envFile = process.env.GITHUB_ENV;
   if (!envFile) throw new Error('GITHUB_ENV not defined');
 
-  const normalized = String(value);
-  (0,node_fs__WEBPACK_IMPORTED_MODULE_2__.appendFileSync)(envFile, `${key}=${normalized}${node_os__WEBPACK_IMPORTED_MODULE_3__.EOL}`);
-  process.env[key] = normalized;
+  (0,_actions_core__WEBPACK_IMPORTED_MODULE_0__/* .exportVariable */ .dN)(key, String(value));
 }
 
 function compilerEnvironment(fortran, c, cxx, extra = {}) {
@@ -83,11 +81,10 @@ async function exportCompilerEnvironment(values) {
 async function exportProcessEnvironment({ warningPrefix = '⚠️ ' } = {}) {
   await grouped('setup-fortran-conda: Export Process Environment', async () => {
     for (const [key, value] of Object.entries(process.env)) {
-      if (typeof value !== 'string') continue;
+      if (typeof value !== 'string' || value === initialEnvironment[key]) continue;
 
       try {
-        process.env[key] = value;
-        (0,node_fs__WEBPACK_IMPORTED_MODULE_2__.appendFileSync)(process.env.GITHUB_ENV, `${key}=${value}${node_os__WEBPACK_IMPORTED_MODULE_3__.EOL}`);
+        exportEnv(key, value);
         (0,_actions_core__WEBPACK_IMPORTED_MODULE_0__/* .info */ .pq)(`Exported: ${key}`);
       } catch (error) {
         (0,_actions_core__WEBPACK_IMPORTED_MODULE_0__/* .info */ .pq)(`${warningPrefix}Failed to export: ${key} (${error.message})`);
@@ -113,7 +110,7 @@ async function getCondaPrefix(
   const { envs = [] } = JSON.parse(output);
   const prefix = envs.find(
     (candidate) =>
-      candidate.endsWith(node_path__WEBPACK_IMPORTED_MODULE_4__.sep + envName) || candidate.endsWith('/' + envName)
+      candidate.endsWith(node_path__WEBPACK_IMPORTED_MODULE_3__.sep + envName) || candidate.endsWith('/' + envName)
   );
 
   if (!prefix && required) {
@@ -137,6 +134,7 @@ async function installCondaPackages(
     try {
       const args = [
         command,
+        ...(command === 'install' ? ['--update-specs'] : []),
         ...commandOptions,
         '--yes',
         '--name',
@@ -186,10 +184,10 @@ async function verifyCommands(commands, lookup) {
 }
 
 
-/***/ }),
+/***/ },
 
-/***/ 994:
-/***/ ((__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) => {
+/***/ 994
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
 
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   Bf: () => (/* reexport safe */ _common_js__WEBPACK_IMPORTED_MODULE_4__.Bf),
@@ -205,10 +203,10 @@ async function verifyCommands(commands, lookup) {
 /* harmony export */   x7: () => (/* reexport safe */ _common_js__WEBPACK_IMPORTED_MODULE_4__.x7),
 /* harmony export */   zD: () => (/* reexport safe */ _common_js__WEBPACK_IMPORTED_MODULE_4__.zD)
 /* harmony export */ });
-/* harmony import */ var _actions_core__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(3360);
-/* harmony import */ var node_fs__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(3024);
-/* harmony import */ var node_os__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(8161);
-/* harmony import */ var node_path__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(6760);
+/* harmony import */ var _actions_core__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(28);
+/* harmony import */ var node_fs__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(9627);
+/* harmony import */ var node_os__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(6674);
+/* harmony import */ var node_path__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(5663);
 /* harmony import */ var _common_js__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(7174);
 
 
@@ -236,6 +234,6 @@ async function setLinuxUlimits() {
 }
 
 
-/***/ })
+/***/ }
 
 };

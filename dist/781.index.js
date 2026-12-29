@@ -1,9 +1,33 @@
-export const id = 781;
-export const ids = [781,994];
-export const modules = {
+import * as __WEBPACK_EXTERNAL_MODULE_node_crypto_803ecaf5__ from "node:crypto";
+import * as __WEBPACK_EXTERNAL_MODULE_node_process_8d178d73__ from "node:process";
+export const __webpack_esm_id__ = 781;
+export const __webpack_esm_ids__ = [781,994];
+export const __webpack_esm_modules__ = {
 
-/***/ 7174:
-/***/ ((__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) => {
+/***/ 2561
+(module, __unused_webpack_exports, __webpack_require__) {
+
+var x = (y) => {
+	var x = {}; __webpack_require__.d(x, y); return x
+} 
+var y = (x) => (() => (x))
+module.exports = x({ ["createHash"]: () => (__WEBPACK_EXTERNAL_MODULE_node_crypto_803ecaf5__.createHash) });
+
+/***/ },
+
+/***/ 7721
+(module, __unused_webpack_exports, __webpack_require__) {
+
+var x = (y) => {
+	var x = {}; __webpack_require__.d(x, y); return x
+} 
+var y = (x) => (() => (x))
+module.exports = x({ ["env"]: () => (__WEBPACK_EXTERNAL_MODULE_node_process_8d178d73__.env) });
+
+/***/ },
+
+/***/ 7174
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
 
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   Aq: () => (/* binding */ TOOLS_ENVIRONMENT),
@@ -19,18 +43,18 @@ export const modules = {
 /* harmony export */   x7: () => (/* binding */ exportCompilerEnvironment),
 /* harmony export */   zD: () => (/* binding */ grouped)
 /* harmony export */ });
-/* harmony import */ var _actions_core__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(3360);
-/* harmony import */ var _actions_exec__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(2876);
-/* harmony import */ var node_fs__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(3024);
-/* harmony import */ var node_os__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(8161);
-/* harmony import */ var node_path__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(6760);
-
+/* harmony import */ var _actions_core__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(28);
+/* harmony import */ var _actions_exec__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(7450);
+/* harmony import */ var node_fs__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(9627);
+/* harmony import */ var node_path__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(5663);
 
 
 
 
 
 const TOOLS_ENVIRONMENT = 'fortran';
+
+const initialEnvironment = { ...process.env };
 
 function assertPlatform(expected, message) {
   if (process.platform !== expected) {
@@ -51,9 +75,7 @@ function exportEnv(key, value) {
   const envFile = process.env.GITHUB_ENV;
   if (!envFile) throw new Error('GITHUB_ENV not defined');
 
-  const normalized = String(value);
-  (0,node_fs__WEBPACK_IMPORTED_MODULE_2__.appendFileSync)(envFile, `${key}=${normalized}${node_os__WEBPACK_IMPORTED_MODULE_3__.EOL}`);
-  process.env[key] = normalized;
+  (0,_actions_core__WEBPACK_IMPORTED_MODULE_0__/* .exportVariable */ .dN)(key, String(value));
 }
 
 function compilerEnvironment(fortran, c, cxx, extra = {}) {
@@ -83,11 +105,10 @@ async function exportCompilerEnvironment(values) {
 async function exportProcessEnvironment({ warningPrefix = '⚠️ ' } = {}) {
   await grouped('setup-fortran-conda: Export Process Environment', async () => {
     for (const [key, value] of Object.entries(process.env)) {
-      if (typeof value !== 'string') continue;
+      if (typeof value !== 'string' || value === initialEnvironment[key]) continue;
 
       try {
-        process.env[key] = value;
-        (0,node_fs__WEBPACK_IMPORTED_MODULE_2__.appendFileSync)(process.env.GITHUB_ENV, `${key}=${value}${node_os__WEBPACK_IMPORTED_MODULE_3__.EOL}`);
+        exportEnv(key, value);
         (0,_actions_core__WEBPACK_IMPORTED_MODULE_0__/* .info */ .pq)(`Exported: ${key}`);
       } catch (error) {
         (0,_actions_core__WEBPACK_IMPORTED_MODULE_0__/* .info */ .pq)(`${warningPrefix}Failed to export: ${key} (${error.message})`);
@@ -113,7 +134,7 @@ async function getCondaPrefix(
   const { envs = [] } = JSON.parse(output);
   const prefix = envs.find(
     (candidate) =>
-      candidate.endsWith(node_path__WEBPACK_IMPORTED_MODULE_4__.sep + envName) || candidate.endsWith('/' + envName)
+      candidate.endsWith(node_path__WEBPACK_IMPORTED_MODULE_3__.sep + envName) || candidate.endsWith('/' + envName)
   );
 
   if (!prefix && required) {
@@ -137,6 +158,7 @@ async function installCondaPackages(
     try {
       const args = [
         command,
+        ...(command === 'install' ? ['--update-specs'] : []),
         ...commandOptions,
         '--yes',
         '--name',
@@ -186,22 +208,22 @@ async function verifyCommands(commands, lookup) {
 }
 
 
-/***/ }),
+/***/ },
 
-/***/ 1781:
-/***/ ((__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) => {
+/***/ 1781
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
 
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   setup: () => (/* binding */ setup)
 /* harmony export */ });
-/* harmony import */ var _actions_core__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(3360);
-/* harmony import */ var _actions_exec__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(2876);
-/* harmony import */ var node_crypto__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(7598);
-/* harmony import */ var node_fs__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(3024);
-/* harmony import */ var node_https__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(4708);
-/* harmony import */ var node_os__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(8161);
-/* harmony import */ var node_path__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(6760);
-/* harmony import */ var node_process__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(1708);
+/* harmony import */ var _actions_core__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(28);
+/* harmony import */ var _actions_exec__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(7450);
+/* harmony import */ var node_crypto__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(2561);
+/* harmony import */ var node_fs__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(9627);
+/* harmony import */ var node_https__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(965);
+/* harmony import */ var node_os__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(6674);
+/* harmony import */ var node_path__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(5663);
+/* harmony import */ var node_process__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(7721);
 /* harmony import */ var _common_js__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(994);
 
 
@@ -283,7 +305,7 @@ function resolvedDownloadHref(href, filename) {
 
 function httpsGetText(url, redirects = 5) {
   return new Promise((resolve, reject) => {
-    const req = node_https__WEBPACK_IMPORTED_MODULE_4__.get(
+    const req = node_https__WEBPACK_IMPORTED_MODULE_4__["default"].get(
       url,
       {
         headers: {
@@ -563,9 +585,10 @@ async function setup(version = '') {
           'ca-certificates',
           'curl',
           'libstdc++6',
+          'libzstd1',
           'libncurses-dev',
           'zlib1g',
-          'libxml2',
+          'libxml2-dev',
           'libquadmath0',
           'python3',
         ]);
@@ -611,13 +634,8 @@ async function setup(version = '') {
     'setup-fortran-conda: Install AOCC Debian Package',
     async () => {
       try {
-        const exitCode = await (0,_actions_exec__WEBPACK_IMPORTED_MODULE_1__/* .exec */ .m)('sudo', ['dpkg', '-i', debPath], {
-          ignoreReturnCode: true,
-        });
-        if (exitCode !== 0) {
-          await (0,_actions_exec__WEBPACK_IMPORTED_MODULE_1__/* .exec */ .m)('sudo', ['apt-get', 'install', '-f', '-y']);
-        }
-        (0,_actions_core__WEBPACK_IMPORTED_MODULE_0__/* .info */ .pq)('AOCC Debian package installed');
+        await (0,_actions_exec__WEBPACK_IMPORTED_MODULE_1__/* .exec */ .m)('sudo', ['dpkg-deb', '--extract', debPath, '/']);
+        (0,_actions_core__WEBPACK_IMPORTED_MODULE_0__/* .info */ .pq)('AOCC Debian package extracted');
       } catch (error) {
         throw new Error(`AOCC install failed: ${error.message}`);
       }
@@ -666,10 +684,10 @@ async function setup(version = '') {
 }
 
 
-/***/ }),
+/***/ },
 
-/***/ 994:
-/***/ ((__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) => {
+/***/ 994
+(__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) {
 
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   Bf: () => (/* reexport safe */ _common_js__WEBPACK_IMPORTED_MODULE_4__.Bf),
@@ -685,10 +703,10 @@ async function setup(version = '') {
 /* harmony export */   x7: () => (/* reexport safe */ _common_js__WEBPACK_IMPORTED_MODULE_4__.x7),
 /* harmony export */   zD: () => (/* reexport safe */ _common_js__WEBPACK_IMPORTED_MODULE_4__.zD)
 /* harmony export */ });
-/* harmony import */ var _actions_core__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(3360);
-/* harmony import */ var node_fs__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(3024);
-/* harmony import */ var node_os__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(8161);
-/* harmony import */ var node_path__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(6760);
+/* harmony import */ var _actions_core__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(28);
+/* harmony import */ var node_fs__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(9627);
+/* harmony import */ var node_os__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(6674);
+/* harmony import */ var node_path__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(5663);
 /* harmony import */ var _common_js__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(7174);
 
 
@@ -716,6 +734,6 @@ async function setLinuxUlimits() {
 }
 
 
-/***/ })
+/***/ }
 
 };

@@ -12,8 +12,8 @@ on:
     - cron: "0 10 * * SAT"
 
 permissions:
-  contents: write
-  pull-requests: write
+  contents: read
+  actions: read
 
 jobs:
   test_fpm:
@@ -30,13 +30,13 @@ jobs:
         - {os: ubuntu-latest,  compiler: nvfortran, compiler-version: "", extra-packages: ""}
         - {os: ubuntu-latest,  compiler: aocc,      compiler-version: "", extra-packages: ""}
         - {os: ubuntu-latest,  compiler: aomp,      compiler-version: "", extra-packages: ""}
-        - {os: ubuntu-latest,  compiler: lfortran,  compiler-version: "", extra-packages: "", fpm-version: "0.12.0"}
+        - {os: ubuntu-latest,  compiler: lfortran,  compiler-version: "", extra-packages: ""}
         - {os: windows-latest, compiler: gfortran,  compiler-version: "", extra-packages: ""}
-        - {os: windows-latest, compiler: ifx,       compiler-version: "", extra-packages: "", fpm-version: "0.12.0"}
+        - {os: windows-latest, compiler: ifx,       compiler-version: "", extra-packages: ""}
         - {os: windows-latest, compiler: flang-new, compiler-version: "", extra-packages: ""}
-        - {os: windows-latest, compiler: lfortran,  compiler-version: "", extra-packages: "", fpm-version: "0.12.0"}
+        - {os: windows-latest, compiler: lfortran,  compiler-version: "", extra-packages: ""}
         - {os: macos-latest,   compiler: gfortran,  compiler-version: "", extra-packages: ""}
-        - {os: macos-latest,   compiler: lfortran,  compiler-version: "", extra-packages: "", fpm-version: "0.12.0"}
+        - {os: macos-latest,   compiler: lfortran,  compiler-version: "", extra-packages: ""}
 
     steps:
       - name: Setup Fortran
@@ -45,7 +45,6 @@ jobs:
           compiler: ${{ matrix.compiler }}
           compiler-version: ${{ matrix.compiler-version }}
           extra-packages: ${{ matrix.extra-packages }}
-          fpm-version: ${{ matrix.fpm-version }}
 
       - name: fpm test (debug)
         run: |
@@ -68,7 +67,7 @@ jobs:
         - {os: macos-latest,   compiler: gfortran,   compiler-version: "", mpi: mpich,    mpi-version: ""}
         - {os: macos-latest,   compiler: gfortran,   compiler-version: "", mpi: openmpi,  mpi-version: ""}
         - {os: ubuntu-latest,  compiler: ifx,        compiler-version: "", mpi: intelmpi, mpi-version: ""}
-        - {os: windows-latest, compiler: ifx,        compiler-version: "", mpi: intelmpi, mpi-version: "", fpm-version: "0.12.0"}
+        - {os: windows-latest, compiler: ifx,        compiler-version: "", mpi: intelmpi, mpi-version: ""}
         - {os: ubuntu-latest,  compiler: nvfortran,  compiler-version: "", mpi: hpcx,     mpi-version: ""}
 
     steps:
@@ -79,7 +78,6 @@ jobs:
           compiler-version: ${{ matrix.compiler-version }}
           mpi: ${{ matrix.mpi }}
           mpi-version: ${{ matrix.mpi-version }}
-          fpm-version: ${{ matrix.fpm-version }}
 
       - name: fpm MPI test (debug)
         run: |
@@ -245,6 +243,9 @@ jobs:
           meson test -C build/mpi/meson/release --verbose
 
   doc_ford:
+    permissions:
+      contents: write
+      actions: read
     if: ${{ (github.event_name == 'push' || github.event_name == 'workflow_dispatch' || github.event_name == 'schedule') && !contains(github.event.head_commit.message, '[skip ci]') }}
     name: Generate FORD Documentation
     runs-on: ubuntu-latest
@@ -261,6 +262,9 @@ jobs:
           ford-target-folder: doc/ford
 
   doc_doxygen:
+    permissions:
+      contents: write
+      actions: read
     if: ${{ (github.event_name == 'push' || github.event_name == 'workflow_dispatch' || github.event_name == 'schedule') && !contains(github.event.head_commit.message, '[skip ci]') }}
     name: Generate Doxygen Documentation
     runs-on: ubuntu-latest
@@ -277,6 +281,9 @@ jobs:
           doxygen-target-folder: doc/doxygen
 
   status_fpm:
+    permissions:
+      contents: write
+      actions: read
     if: ${{ always() && (github.event_name == 'push' || github.event_name == 'workflow_dispatch' || github.event_name == 'schedule') && !contains(github.event.head_commit.message, '[skip ci]') }}
     name: Generate STATUS.md
     needs: [test_fpm, test_mpi_fpm]
@@ -288,6 +295,9 @@ jobs:
           generate-status-fpm: true
 
   status_cmake:
+    permissions:
+      contents: write
+      actions: read
     if: ${{ always() && (github.event_name == 'push' || github.event_name == 'workflow_dispatch' || github.event_name == 'schedule') && !contains(github.event.head_commit.message, '[skip ci]') }}
     name: Generate STATUS.md
     needs: [test_cmake, test_mpi_cmake]
@@ -299,6 +309,9 @@ jobs:
           generate-status-cmake: true
 
   status_meson:
+    permissions:
+      contents: write
+      actions: read
     if: ${{ always() && (github.event_name == 'push' || github.event_name == 'workflow_dispatch' || github.event_name == 'schedule') && !contains(github.event.head_commit.message, '[skip ci]') }}
     name: Generate STATUS.md
     needs: [test_meson, test_mpi_meson]
